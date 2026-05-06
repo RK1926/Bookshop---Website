@@ -1,0 +1,597 @@
+<!DOCTYPE html SYSTEM "bookshop.dtd">
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Wan &amp; Only</title>
+    <!-- Font Awesome for icons -->
+    <link
+      crossorigin="anonymous"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+    <link href="styles1.css" rel="stylesheet" />
+    <link href="carousel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header class="site-header">
+      <nav class="navbar">
+        <!-- Logo on the left -->
+        <div class="logo">
+          <img
+            alt="website logo"
+            height="100"
+            src="image/logo.png"
+            width="200"
+          />
+        </div>
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+          <!-- Home with Dropdown -->
+          <li class="dropdown">
+            <a href="home.html"> Home </a>
+            <div class="dropdown-content">
+              <a href="home.html#featured-section"> Featured </a>
+              <a href="home.html#arrivals-section"> New Arrivals </a>
+              <a href="home.html#recommended-section"> Recommended </a>
+            </div>
+          </li>
+          <!-- Books with Dropdown -->
+          <li class="dropdown">
+            <a href="index.html"> Books </a>
+            <div class="dropdown-content">
+              <a href="index.html?category=Feminism"> Feminism </a>
+              <a href="index.html?category=Science"> Science </a>
+              <a href="index.html?category=Mauritian"> Mauritian </a>
+              <a href="index.html?category=Horror"> Horror </a>
+              <a href="index.html?category=Humour"> Humour </a>
+              <a href="index.html?category=History"> History </a>
+              <a href="index.html?category=Mental%20Health"> Mental Health </a>
+              <a href="index.html?category=Romance"> Romance </a>
+              <a href="index.html?category=Crime"> Crime </a>
+              <a href="index.html?category=Short%20Stories"> Short Stories </a>
+              <a href="index.html?category=Japan"> Japan </a>
+              <a href="index.html?category=Poetry"> Poetry </a>
+              <a href="index.html?category=Mystery"> Mystery </a>
+              <a href="index.html?category=Business"> Business </a>
+              
+            </div>
+          </li>
+          <!-- Other Nav Items -->
+          <li>
+            <a href="#request" id="requestNav"> Request a Book </a>
+          </li>
+          <li>
+            <a href="blog.html"> Blog </a>
+          </li>
+          <li>
+            <a href="about.html"> About Us </a>
+          </li>
+        </ul>
+        <!-- Centered Search Bar -->
+        <div class="nav-search">
+          <input
+            autocomplete="off"
+            id="searchBar"
+            placeholder="Search..."
+            type="text"
+          />
+          <i
+            class="fa-solid fa-magnifying-glass search-button"
+            id="searchButton"
+          >
+          </i>
+          <i
+            class="fa-solid fa-xmark clear-search"
+            id="clearSearch"
+            style="display: none"
+          >
+          </i>
+          <div class="search-dropdown" id="searchSuggestions"></div>
+        </div>
+        <!-- Right Icons -->
+        <!-- Cart Icon + Hover Dropdown -->
+        <div class="nav-cart" onmouseclick="hideCartDropdown()">
+          <i class="fas fa-shopping-cart" onclick="toggleCartDropdown()"> </i>
+          <span class="cart-count" id="cart-count"> 0 </span>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h3>Your Cart</h3>
+            <p
+              id="empty-cart-message"
+              style="text-align: center; color: #777; display: none"
+            >
+              Your cart is empty
+            </p>
+
+            <div id="cart-items"></div>
+            <p class="total-price" id="cart-total">Total: Rs 0</p>
+            <button class="confirm-order-btn" onclick="openCheckoutModal()">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+        <!-- Checkout Modal -->
+        <!-- Receipt Container (optional popup) -->
+      </nav>
+    </header>
+    <div class="receipt-popup" id="receipt-popup"></div>
+    <script src="cart.js"></script>
+    <div class="checkout-modal" id="checkout-modal">
+      <div class="checkout-modal-content">
+        <span class="close" onclick="closeCheckoutModal()"> × </span>
+        <h3>Confirm Your Order</h3>
+        <input
+          id="customer-name"
+          placeholder="Your Name"
+          required=""
+          type="text"
+        />
+        <input
+          id="customer-contact"
+          placeholder="Contact Number"
+          required=""
+          type="text"
+        />
+        <textarea
+          id="customer-address"
+          placeholder="Delivery Address"
+          required=""
+        ></textarea>
+        <button onclick="generateReceipt()">Generate Receipt</button>
+      </div>
+    </div>
+    <!-- Main Wrapper: Sidebar + Content -->
+    <div class="main-wrapper">
+      <!-- Sidebar Filter -->
+      <div class="sidebar">
+        <h2>Filter by</h2>
+        <h3>Category</h3>
+        <ul class="category-list">
+          <li class="active" data-category="All">All</li>
+          <li data-category="Feminism">Feminism</li>
+          <li data-category="Science">Science</li>
+          <li data-category="Mauritian">Mauritian</li>
+          <li data-category="Horror">Horror</li>
+          <li data-category="Humour">Humour</li>
+          <li data-category="History">History</li>
+          <li data-category="Mental Health">Mental Health</li>
+          <li data-category="Romance">Romance</li>
+          <li data-category="Crime">Crime</li>
+          <li data-category="Short Stories">Short Stories</li>
+          <li data-category="Japan">Japan</li>
+          <li data-category="Poetry">Poetry</li>
+          <li data-category="Mystery">Mystery</li>
+          <li data-category="Business">Business</li>
+        </ul>
+      </div>
+      <!-- Main Content: Books Display -->
+      <div class="content">
+        <!-- Sort Container -->
+        <div class="sort-container">
+          <label class="sort-label" for="sortOptions"> Sort by: </label>
+          <select id="sortOptions">
+            <option value="">Select an option</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+            <option value="alphaAsc">Title: A to Z</option>
+            <option value="alphaDesc">Title: Z to A</option>
+            <option value="yearAsc">Year: Oldest to Newest</option>
+            <option value="yearDesc">Year: Newest to Oldest</option>
+            <option value="ratingAsc">Rating: Low to High</option>
+            <option value="ratingDesc">Rating: High to Low</option>
+          </select>
+        </div>
+        <!-- Books Grid -->
+        <div class="book-container" id="book-list"></div>
+      </div>
+    </div>
+    <!-- Modal for Request a Book -->
+    <div class="modal" id="requestModal">
+      <div class="modal-content">
+        <span class="close"> × </span>
+        <h2>Request a Book</h2>
+        <form id="requestForm">
+          <fieldset>
+            <legend>Book Details</legend>
+            <label for="bookName"> Name of Book: </label>
+            <input id="bookName" name="bookName" required="" type="text" />
+            <label for="bookAuthor"> Author: </label>
+            <input id="bookAuthor" name="bookAuthor" required="" type="text" />
+            <label for="bookLanguage"> Language: </label>
+            <input
+              id="bookLanguage"
+              name="bookLanguage"
+              required=""
+              type="text"
+            />
+          </fieldset>
+          <fieldset>
+            <legend>Contact Details</legend>
+            <label for="contactName"> Name: </label>
+            <input
+              id="contactName"
+              name="contactName"
+              required=""
+              type="text"
+            />
+            <label for="telephone"> Telephone Number: </label>
+            <input id="telephone" name="telephone" required="" type="text" />
+          </fieldset>
+          <button class="request-btn" type="submit">Request</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      let booksArr = [];
+      const booksPerPage = 16;
+      let currentDisplayCount = booksPerPage;
+
+      function displayBooks(categoryFilter = "All") {
+        const bookList = document.getElementById("book-list");
+        bookList.innerHTML = "";
+        const searchTerm = document
+          .getElementById("searchBar")
+          .value.trim()
+          .toLowerCase();
+        const sortOption = document.getElementById("sortOptions").value;
+
+        let filteredBooks = booksArr.filter((book) => {
+          if (categoryFilter !== "All" && book.genre !== categoryFilter)
+            return false;
+          if (searchTerm) {
+            return (
+              book.title.toLowerCase().includes(searchTerm) ||
+              book.author.toLowerCase().includes(searchTerm) ||
+              book.year.toLowerCase().includes(searchTerm)
+            );
+          }
+          return true;
+        });
+
+        if (sortOption) {
+          filteredBooks.sort((a, b) => {
+            if (sortOption === "priceAsc")
+              return parseFloat(a.price) - parseFloat(b.price);
+            if (sortOption === "priceDesc")
+              return parseFloat(b.price) - parseFloat(a.price);
+            if (sortOption === "alphaAsc")
+              return a.title.localeCompare(b.title);
+            if (sortOption === "alphaDesc")
+              return b.title.localeCompare(a.title);
+            if (sortOption === "yearAsc")
+              return parseInt(a.year) - parseInt(b.year);
+            if (sortOption === "yearDesc")
+              return parseInt(b.year) - parseInt(a.year);
+            if (sortOption === "ratingAsc")
+              return parseFloat(a.rating) - parseFloat(b.rating);
+            if (sortOption === "ratingDesc")
+              return parseFloat(b.rating) - parseFloat(a.rating);
+          });
+        }
+
+        const booksToDisplay =
+          categoryFilter === "All"
+            ? filteredBooks.slice(0, currentDisplayCount)
+            : filteredBooks;
+
+        booksToDisplay.forEach((book) => {
+          const bookDiv = document.createElement("div");
+          bookDiv.classList.add("book");
+
+          const img = document.createElement("img");
+          img.src = book.cover;
+          img.alt = book.title;
+          img.addEventListener("click", () => selectBook(book));
+          bookDiv.appendChild(img);
+
+          const quickView = document.createElement("div");
+          quickView.classList.add("quick-view");
+          quickView.textContent = "Quick View";
+          bookDiv.appendChild(quickView);
+
+          const infoDiv = document.createElement("div");
+          infoDiv.classList.add("book-info");
+
+          infoDiv.innerHTML = `
+            <p class="title">${book.title}</p>
+            <p class="author">${book.author}</p>
+            <p class="rating">Goodreads rating: ${book.rating}</p>
+            <p class="year">${book.year}</p>
+            <p class="price">Rs${book.price}.00</p>
+          `;
+
+          const cartBtn = document.createElement("button");
+          cartBtn.classList.add("add-to-cart");
+          cartBtn.textContent = "Add to Cart";
+          cartBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            addToCart(
+              book.title,
+              book.author,
+              parseFloat(book.price),
+              book.cover
+            );
+          });
+
+          bookDiv.appendChild(infoDiv);
+          bookDiv.appendChild(cartBtn);
+          bookList.appendChild(bookDiv);
+        });
+
+        if (
+          categoryFilter === "All" &&
+          currentDisplayCount < filteredBooks.length
+        ) {
+          const seeMoreDiv = document.createElement("div");
+          seeMoreDiv.classList.add("see-more-container");
+          const seeMoreBtn = document.createElement("button");
+          seeMoreBtn.classList.add("see-more-btn");
+          seeMoreBtn.textContent = "See More";
+          seeMoreBtn.addEventListener("click", () => {
+            currentDisplayCount += booksPerPage;
+            displayBooks("All");
+          });
+          seeMoreDiv.appendChild(seeMoreBtn);
+          bookList.appendChild(seeMoreDiv);
+        }
+      }
+
+      function selectBook(bookData) {
+        localStorage.setItem("selectedBook", JSON.stringify(bookData));
+        window.location.href = "details.html";
+      }
+
+      function updateCategory(cat) {
+        document
+          .querySelectorAll(".category-list li")
+          .forEach((item) => item.classList.remove("active"));
+        const match = document.querySelector(
+          `.category-list li[data-category="${cat}"]`
+        );
+        if (match) match.classList.add("active");
+        document.getElementById("sortOptions").value = "";
+        currentDisplayCount = cat === "All" ? booksPerPage : Infinity;
+        displayBooks(cat);
+      }
+
+      function updateSearchSuggestions() {
+        const suggestionsContainer =
+          document.getElementById("searchSuggestions");
+        const query = document.getElementById("searchBar").value.trim();
+        suggestionsContainer.innerHTML = "";
+
+        const clearIcon = document.getElementById("clearSearch");
+        clearIcon.style.display = query ? "block" : "none";
+
+        if (!query) {
+          suggestionsContainer.style.display = "none";
+          return;
+        }
+
+        suggestionsContainer.style.display = "block";
+
+        const headerDiv = document.createElement("div");
+        headerDiv.classList.add("search-header");
+        headerDiv.textContent = "Products";
+        suggestionsContainer.appendChild(headerDiv);
+
+        const lowerQuery = query.toLowerCase();
+        const matches = booksArr.filter(
+          (book) =>
+            book.title.toLowerCase().includes(lowerQuery) ||
+            book.author.toLowerCase().includes(lowerQuery) ||
+            book.year.toLowerCase().includes(lowerQuery)
+        );
+
+        if (matches.length === 0) {
+          const noResult = document.createElement("div");
+          noResult.classList.add("suggestion-item");
+          noResult.textContent = "No results found";
+          suggestionsContainer.appendChild(noResult);
+        } else {
+          matches.slice(0, 4).forEach((book) => {
+            const suggestion = document.createElement("div");
+            suggestion.classList.add("suggestion-item");
+
+            const thumb = document.createElement("img");
+            thumb.classList.add("search-thumb");
+            thumb.src = book.cover;
+            thumb.alt = book.title;
+
+            const infoDiv = document.createElement("div");
+            infoDiv.classList.add("search-info");
+
+            const titleP = document.createElement("p");
+            titleP.classList.add("search-title");
+            titleP.textContent = book.title;
+
+            const authorP = document.createElement("p");
+            authorP.classList.add("search-author");
+            authorP.textContent = "Author: " + book.author;
+
+            infoDiv.appendChild(titleP);
+            infoDiv.appendChild(authorP);
+            suggestion.appendChild(thumb);
+            suggestion.appendChild(infoDiv);
+
+            suggestion.addEventListener("click", () => {
+              selectBook(book);
+              suggestionsContainer.innerHTML = "";
+              suggestionsContainer.style.display = "none";
+              document.getElementById("searchBar").value = "";
+              clearIcon.style.display = "none";
+            });
+
+            suggestionsContainer.appendChild(suggestion);
+          });
+        }
+
+        const footerDiv = document.createElement("div");
+        footerDiv.classList.add("search-footer");
+        footerDiv.innerHTML = `Search all "<strong>${query}</strong>"`;
+        footerDiv.addEventListener("click", () => {
+          const activeCat = document.querySelector(".category-list li.active");
+          const catFilter = activeCat
+            ? activeCat.getAttribute("data-category")
+            : "All";
+          document.getElementById("searchBar").value = query;
+          clearIcon.style.display = "block";
+          suggestionsContainer.innerHTML = "";
+          suggestionsContainer.style.display = "none";
+          displayBooks(catFilter);
+        });
+
+        suggestionsContainer.appendChild(footerDiv);
+      }
+
+      document
+        .getElementById("clearSearch")
+        .addEventListener("click", function () {
+          document.getElementById("searchBar").value = "";
+          this.style.display = "none";
+          document.getElementById("searchSuggestions").innerHTML = "";
+          document.getElementById("searchSuggestions").style.display = "none";
+          const activeCat = document.querySelector(".category-list li.active");
+          const catFilter = activeCat
+            ? activeCat.getAttribute("data-category")
+            : "All";
+          displayBooks(catFilter);
+        });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("books.xml")
+          .then((response) => response.text())
+          .then((data) => {
+            const parser = new DOMParser();
+            const xml = parser.parseFromString(data, "text/xml");
+            const booksXML = xml.getElementsByTagName("book");
+
+            booksArr = [];
+            for (let i = 0; i < booksXML.length; i++) {
+              booksArr.push({
+                title: booksXML[i].getElementsByTagName("title")[0].textContent,
+                author:
+                  booksXML[i].getElementsByTagName("author")[0].textContent,
+                genre: booksXML[i].getElementsByTagName("genre")[0].textContent,
+                price: booksXML[i].getElementsByTagName("price")[0].textContent,
+                cover: booksXML[i].getElementsByTagName("cover")[0].textContent,
+                year: booksXML[i].getElementsByTagName("year")[0].textContent,
+                rating:
+                  booksXML[i].getElementsByTagName("rating")[0].textContent,
+                stock: booksXML[i].getElementsByTagName("stock")[0].textContent,
+                summary:
+                  booksXML[i].getElementsByTagName("summary")[0].textContent,
+              });
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedCategory = urlParams.get("category") || "All";
+            updateCategory(selectedCategory);
+          });
+
+        document.querySelectorAll(".category-list li").forEach((item) => {
+          item.addEventListener("click", function () {
+            updateCategory(this.getAttribute("data-category"));
+          });
+        });
+
+        
+        document.querySelectorAll(".dropdown-content a").forEach((link) => {
+          const href = link.getAttribute("href");
+          if (href && href.startsWith("index.html?category=")) {
+            link.addEventListener("click", function (e) {
+              if (window.location.pathname.includes("index.html")) {
+                e.preventDefault();
+                const category = decodeURIComponent(
+                  new URL(this.href).searchParams.get("category")
+                );
+                updateCategory(category);
+                history.replaceState(
+                  null,
+                  "",
+                  `index.html?category=${encodeURIComponent(category)}`
+                );
+              }
+            });
+          }
+        });
+
+        document
+          .getElementById("searchBar")
+          .addEventListener("input", function () {
+            updateSearchSuggestions();
+            const activeCat = document.querySelector(
+              ".category-list li.active"
+            );
+            const catFilter = activeCat
+              ? activeCat.getAttribute("data-category")
+              : "All";
+            displayBooks(catFilter);
+          });
+
+        document
+          .getElementById("searchButton")
+          .addEventListener("click", updateSearchSuggestions);
+
+        document
+          .getElementById("sortOptions")
+          .addEventListener("change", function () {
+            const activeCat = document.querySelector(
+              ".category-list li.active"
+            );
+            const catFilter = activeCat
+              ? activeCat.getAttribute("data-category")
+              : "All";
+            displayBooks(catFilter);
+          });
+      });
+    </script>
+    <footer>
+      <div class="footer_main">
+        <div class="tag">
+          <img alt="logo" height="100" src="image/logo.png" width="400" />
+          <p>
+            A place where every book finds its reader. We're passionate about
+            connecting you with stories that inspire, entertain and enrich.
+          </p>
+        </div>
+        <div class="tag">
+          <h1>Quick Link</h1>
+          <a href="home.html"> Home </a>
+          <a href="index.html"> Categories </a>
+          <a href="#"> Request a Book </a>
+          <a href="#"> Blog </a>
+          <a href="about.html"> About Us </a>
+        </div>
+        <div class="tag">
+          <h1>Contact Info</h1>
+          <a href="#">
+            <i class="fa-solid fa-phone"> </i>
+            +230 52749065
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-envelope"> </i>
+            wan&amp;onlybookshop@gmail.com
+          </a>
+        </div>
+        <div class="tag">
+          <h1>Follow Us</h1>
+          <div class="social_link">
+            <i class="fa-brands fa-instagram"> </i>
+            <i class="fa-brands fa-facebook-f"> </i>
+            <i class="fa-brands fa-tiktok"> </i>
+            <i class="fa-brands fa-twitter"> </i>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div id="modal-container"></div>
+    <script src="request-modal.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!-- Root element: contains all book entries -->
+<!ELEMENT library (book+)>
+
+<!-- A book is made up of these child elements, in order -->
+<!ELEMENT book (title, author, genre, price, cover, year, rating, stock, summary)>
+
+<!-- Attribute declaration: optional unique ID for each book -->
+<!ATTLIST book id ID #IMPLIED>
+
+<!-- Title of the book (text only) -->
+<!ELEMENT title (#PCDATA)>
+
+<!-- Author's name (text only) -->
+<!ELEMENT author (#PCDATA)>
+
+<!-- Genre or category like Romance, History, etc. -->
+<!ELEMENT genre (#PCDATA)>
+
+<!-- Price of the book (text representing a number) -->
+<!ELEMENT price (#PCDATA)>
+
+<!-- Path to book cover image file -->
+<!ELEMENT cover (#PCDATA)>
+
+<!-- Year of publication -->
+<!ELEMENT year (#PCDATA)>
+
+<!-- Average rating of the book -->
+<!ELEMENT rating (#PCDATA)>
+
+<!-- Stock count available -->
+<!ELEMENT stock (#PCDATA)>
+
+<!-- Summary or description of the book -->
+<!ELEMENT summary (#PCDATA)>
+

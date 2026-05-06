@@ -1,0 +1,516 @@
+<!DOCTYPE html SYSTEM "bookshop.dtd">
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WAN &amp; Only</title>
+    <!-- Font Awesome for icons -->
+    <link
+      crossorigin="anonymous"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      referrerpolicy="no-referrer"
+      rel="stylesheet"
+    />
+    <!--links the page with the different CSS files-->
+    <link href="styles.css" rel="stylesheet" />
+    <link href="styles1.css" rel="stylesheet" />
+    <link href="carousel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header class="site-header">
+      <nav class="navbar">
+        
+        <!-- Logo on the left -->
+        <div class="logo">
+          <img
+            alt="website logo"
+            height="100"
+            src="image/logo.png"
+            width="200"
+          />
+        </div>
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+          <!-- Home with Dropdown -->
+          <li class="dropdown">
+            <a href="home.html"> Home </a>
+            <div class="dropdown-content">
+              <a href="home.html#featured-section"> Featured </a>
+              <a href="home.html#arrivals-section"> New Arrivals </a>
+              <a href="home.html#recommended-section"> Recommended </a>
+            </div>
+          </li>
+          <!-- Books with Dropdown -->
+          <li class="dropdown">
+            <a href="index.html"> Books </a>
+            <div class="dropdown-content">
+              <a href="index.html?category=Feminism"> Feminism </a>
+              <a href="index.html?category=Science"> Science </a>
+              <a href="index.html?category=Mauritian"> Mauritian </a>
+              <a href="index.html?category=Horror"> Horror </a>
+              <a href="index.html?category=Humour"> Humour </a>
+              <a href="index.html?category=History"> History </a>
+              <a href="index.html?category=Mental%20Health"> Mental Health </a>
+              <a href="index.html?category=Romance"> Romance </a>
+              <a href="index.html?category=Crime"> Crime </a>
+              <a href="index.html?category=Short%20Stories"> Short Stories </a>
+              <a href="index.html?category=Japan"> Japan </a>
+              <a href="index.html?category=Poetry"> Poetry </a>
+              <a href="index.html?category=Mystery"> Mystery </a>
+              <a href="index.html?category=Business"> Business </a>
+            </div>
+          </li>
+          <!-- Other Nav Items -->
+          <li>
+            <a href="#request" id="requestNav"> Request a Book </a>
+          </li>
+          <li>
+            <a href="blog.html"> Blog </a>
+          </li>
+          <li>
+            <a href="about.html"> About Us </a>
+          </li>
+        </ul>
+        <!-- Centered Search Bar -->
+        <div class="nav-search">
+          <input
+            autocomplete="off"
+            id="searchBar"
+            placeholder="Search..."
+            type="text"
+          />
+          <i
+            class="fa-solid fa-magnifying-glass search-button"
+            id="searchButton"
+          >
+          </i>
+          <i
+            class="fa-solid fa-xmark clear-search"
+            id="clearSearch"
+            style="display: none"
+          >
+          </i>
+          <div class="search-dropdown" id="searchSuggestions"></div>
+        </div>
+        <!-- Right Icons -->
+        <!-- Cart Icon + Hover Dropdown -->
+
+        <div class="nav-cart" onmouseclick="hideCartDropdown()">
+          <i class="fas fa-shopping-cart" onclick="toggleCartDropdown()"></i>
+          <span class="cart-count" id="cart-count">0</span>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h3>Your Cart</h3>
+            <p
+              id="empty-cart-message"
+              style="text-align: center; color: #777; display: none"
+            >
+              Your cart is empty
+            </p>
+            <div id="cart-items"></div>
+            <p class="total-price" id="cart-total">Total: Rs 0</p>
+            <button class="confirm-order-btn" onclick="openCheckoutModal()">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <!-- Receipt Container (optional popup) -->
+      </nav>
+    </header>
+    <div class="receipt-popup" id="receipt-popup"></div>
+    <script src="cart.js"></script>
+    <div class="checkout-modal" id="checkout-modal">
+      <div class="checkout-modal-content">
+        <span class="close" onclick="closeCheckoutModal()"> × </span>
+        <h3>Confirm Your Order</h3>
+        <input
+          id="customer-name"
+          placeholder="Your Name"
+          required=""
+          type="text"
+        />
+        <input
+          id="customer-contact"
+          placeholder="Contact Number"
+          required=""
+          type="text"
+        />
+        <textarea
+          id="customer-address"
+          placeholder="Delivery Address"
+          required=""
+        ></textarea>
+        <button onclick="generateReceipt()">Generate Receipt</button>
+      </div>
+    </div>
+    <main class="blog-content">
+
+      <!-- Last updated -->
+      <p class="last-updated">Last updated: April 6, 2025</p>
+
+      <!-- Big bold quote -->
+      <section class="quote-section">
+        <blockquote>
+          “A reader lives a thousand lives before he dies. The one who never
+          reads lives only one.”
+        </blockquote>
+      </section>
+
+      <!-- Most Anticipated Books of 2025 -->
+      <section class="upcoming-books">
+        <h2>📚 Most Anticipated Books of 2025</h2>
+
+        <!-- BOOK FEATURE 1 -->
+        <div class="book-feature">
+          <img alt="The Memory Collectors" src="image/memory.jpg" />
+          <div class="book-feature-details">
+            <h3>
+              The Memory Collectors
+              <span> by Dete Meserve </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              May 20, 2025
+            </p>
+            <p>
+              What would you do if you could spend an hour in your past? Four
+              strangers in the beach town of Ventura, California are about to
+              find out. But when their “hour” extends beyond sixty minutes, they
+              find themselves stranded in the past. Goodreads says it’s perfect
+              for fans of *Wrong Place, Wrong Time*.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOOK FEATURE 2 -->
+        <div class="book-feature">
+          <img alt="A Dead Draw" src="image/dead.jpg" />
+          <div class="book-feature-details">
+            <h3>
+              A Dead Draw (Tracy Crosswhite #11)
+              <span> by Robert Dugoni </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              May 27, 2025
+            </p>
+            <p>
+              Detective Tracy Crosswhite isn’t one to lose her cool. Until her
+              encounter with Erik Schmidt. A legal glitch allows him to walk
+              free, and Tracy has every reason to fear he’s followed her home.
+              What follows is a twisted game of cat and mouse with everything at
+              stake.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOOK FEATURE 3 -->
+        <div class="book-feature">
+          <img alt="Atmosphere" src="image/atmosphere.jpg" />
+          <div class="book-feature-details">
+            <h3>
+              Atmosphere
+              <span> by Taylor Jenkins Reid </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              June 3, 2025
+            </p>
+            <p>
+              Joan Goodwin has always dreamed of space. In the 1980s, she’s
+              selected for NASA’s first women astronaut training. As her
+              friendships grow, so does a love she never imagined — leading her
+              to question everything she thought she knew about her place in the
+              universe.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOOK FEATURE 4 -->
+        <div class="book-feature">
+          <img
+            alt="The Stolen Life of Colette Marceau"
+            src="image/stolen.jpg"
+          />
+          <div class="book-feature-details">
+            <h3>
+              The Stolen Life of Colette Marceau
+              <span> by Kristin Harmel </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              June 17, 2025
+            </p>
+            <p>
+              A dual-timeline mystery set in 1940s Paris and modern-day Boston.
+              Colette uncovers the truth behind her sister's disappearance and a
+              priceless diamond bracelet that has reappeared decades later. An
+              emotional journey of loss, resilience, and historical intrigue.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOOK FEATURE 5 -->
+        <div class="book-feature">
+          <img alt="Labyrinth" src="image/lab.jpg" />
+          <div class="book-feature-details">
+            <h3>
+              Labyrinth
+              <span> by A.G. Riddle </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              June 17, 2025
+            </p>
+            <p>
+              Alan Norris thought the ringing in his ears was tinnitus. Then the
+              numbers started. And time began slipping. When he wakes beside a
+              dead body, he realizes he's not alone. A gripping sci-fi thriller
+              full of paranoia, puzzles, and danger — one step at a time through
+              the ultimate labyrinth.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOOK FEATURE 6 -->
+        <div class="book-feature">
+          <img alt="Den of Liars" src="image/Den.jpg" />
+          <div class="book-feature-details">
+            <h3>
+              Den of Liars (Den of Liars #1)
+              <span> by Jessica S. Olson </span>
+            </h3>
+            <p class="blurb">
+              <strong> Expected Release: </strong>
+              July 1, 2025
+            </p>
+            <p>
+              Lola St. James plans a casino heist in a high-stakes tournament —
+              but ends up torn between two brothers in a dangerous game of
+              secrets and betrayal. I’ve loved Olson’s other books and can’t
+              wait for this one. The concept of a liar’s dice competition with
+              real secrets is genius!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Watch Before You Read -->
+      <section class="video-section">
+        <h2>🎬 Watch Before You Read</h2>
+        <div class="video-row">
+          <div class="video-card">
+            <iframe
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen=""
+              frameborder="0"
+              height="315"
+              referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.youtube.com/embed/9ItBvH5J6ss?si=sZBliIZOldqZFaFY"
+              title="YouTube video player"
+              width="560"
+            >
+            </iframe>
+            <h4>The Fault in Our Stars</h4>
+            <p>
+              A heart-wrenching and tender adaptation of John Green’s poignant
+              love story.
+            </p>
+          </div>
+          <div class="video-card">
+            <iframe
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen=""
+              frameborder="0"
+              height="315"
+              referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.youtube.com/embed/yAN5uspO_hk?si=X_kBIzKWHmg4q4gc"
+              title="YouTube video player"
+              width="560"
+            >
+            </iframe>
+            <h4>Shōgun</h4>
+            <p>
+              An epic and immersive adaptation of James Clavell’s sweeping tale
+              of honor, power, and cultural collision.
+            </p>
+          </div>
+          <div class="video-card">
+            <iframe
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen=""
+              frameborder="0"
+              height="315"
+              referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.youtube.com/embed/iM150ZWovZM?si=zNScOFWs_ocSzXd7"
+              title="YouTube video player"
+              width="560"
+            >
+            </iframe>
+            <h4>Damsel</h4>
+            <p>
+              A dark and daring reimagining of fairy tales, Damsel delivers a
+              fierce tale of sacrifice, strength, and survival
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Freebies Table -->
+      <section class="freebies">
+        <h2>🎁 Freebies: For the Love of Reading</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Published</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a download="" href="ebooks/TLOA.pdf">
+                  The Law of Attraction
+                </a>
+              </td>
+              <td>Abraham hicks</td>
+              <td>1981</td>
+              <td>
+                <a download="" href="ebooks/TLOA.pdf"> Download PDF </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a download="" href="ebooks/david-copperfield.pdf">
+                  David Copperfield
+                </a>
+              </td>
+              <td>Charles Dickens</td>
+              <td>1850</td>
+              <td>
+                <a download="" href="ebooks/david-copperfield.pdf">
+                  Download PDF
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  download=""
+                  href="ebooks/How to Start a Business Analyst Career.pdf"
+                >
+                  How to start a Business Analyst Career
+                </a>
+              </td>
+              <td>Laura Brandenburg</td>
+              <td>2015</td>
+              <td>
+                <a
+                  download=""
+                  href="ebooks/How to Start a Business Analyst Career.pdf"
+                >
+                  Download PDF
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a download="" href="ebooks/Nine-Figure-Mindset-PDFdrive.pdf">
+                  Nine Figure Mindset
+                </a>
+              </td>
+              <td>Briane Keane</td>
+              <td>----</td>
+              <td>
+                <a download="" href="ebooks/Nine-Figure-Mindset-PDFdrive.pdf">
+                  Download PDF
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  download=""
+                  href="ebooks/The Monk Who Sold His Ferrari - Robin Sharma.pdf"
+                >
+                  Nine Figure Mindset
+                </a>
+              </td>
+              <td>Robin Sharma</td>
+              <td>1996</td>
+              <td>
+                <a
+                  download=""
+                  href="ebooks/The Monk Who Sold His Ferrari - Robin Sharma.pdf"
+                >
+                  Download PDF
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <div class="footer_main">
+        <div class="tag">
+          <img alt="logo" height="100" src="image/logo.png" width="400" />
+          <p>
+            A place where every book finds its reader. We're passionate about
+            connecting you with stories that inspire, entertain and enrich.
+          </p>
+        </div>
+        <div class="tag">
+          <h1>Quick Link</h1>
+          <a href="home.html"> Home </a>
+          <a href="index.html"> Categories </a>
+          <a href="#"> Request a Book </a>
+          <a href="#"> Blog </a>
+          <a href="about.html"> About Us </a>
+        </div>
+        <div class="tag">
+          <h1>Contact Info</h1>
+          <a href="#">
+            <i class="fa-solid fa-phone"> </i>
+            +230 52749065
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-envelope"> </i>
+            wan&amp;onlybookshop@gmail.com
+          </a>
+        </div>
+        <div class="tag">
+          <h1>Follow Us</h1>
+          <div class="social_link">
+            <i class="fa-brands fa-instagram"> </i>
+            <i class="fa-brands fa-facebook-f"> </i>
+            <i class="fa-brands fa-tiktok"> </i>
+            <i class="fa-brands fa-twitter"> </i>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal placeholder -->
+    <div id="modal-container"></div>
+
+    <!-- Scripts -->
+    <script src="search.js"></script>
+    <script src="request-modal.js"></script>
+    <script>
+      function showMoreVideos() {
+        document
+          .querySelectorAll(".video-card.hidden")
+          .forEach((el) => el.classList.remove("hidden"));
+        document.querySelector(".see-more-container").style.display = "none";
+      }
+    </script>
+    <script src="cart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </body>
+</html>

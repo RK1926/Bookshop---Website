@@ -1,0 +1,89 @@
+/* General Styling */
+body {
+    margin: 0;
+    background-color: #fff;
+    
+}
+
+/* Container for the Carousel */
+.container {
+    position: relative;
+    width: 250px; /* Reduced width */
+    height: 400px; /* Reduced height */
+    margin: 100px auto;
+    margin-right: 200px;
+    perspective: 3000px; /* Adjusted for smaller depth effect */
+    overflow:visible;
+}
+
+/* Carousel */
+.carousel {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    transform-style: preserve-3d;
+    animation: rotate360 50s infinite linear;
+    margin-top: 5px;
+}
+
+/* Individual Carousel Faces (Images) */
+.carousel__face {
+    position: absolute;
+    width: 65%;  
+    height: 65%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 800px rgba(0, 0, 0, 0.183);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Positioning of Each Image */
+.carousel__face:nth-child(1) {
+    background-image: url('image/kalki.avif');
+    transform: rotateY(0deg) translateZ(200px);
+}
+.carousel__face:nth-child(2) {
+    background-image: url('image/love.avif');
+    transform: rotateY(40deg) translateZ(200px);
+}
+.carousel__face:nth-child(3) {
+    background-image: url('image/osamu.avif');
+    transform: rotateY(80deg) translateZ(200px);
+}
+.carousel__face:nth-child(4) {
+    background-image: url('image/truth.avif');
+    transform: rotateY(120deg) translateZ(200px);
+}
+.carousel__face:nth-child(5) {
+    background-image: url('image/817b38_663d20d8c4ca4bbea0ff9220252f9f62~mv2.avif');
+    transform: rotateY(160deg) translateZ(200px);
+}
+.carousel__face:nth-child(6) {
+    background-image: url('image/817b38_5d09119a91b54e35b6923d4f72e5d5f1~mv2.avif');
+    transform: rotateY(200deg) translateZ(200px);
+}
+.carousel__face:nth-child(7) {
+    background-image: url('image/817b38_a6017863106a4506b0e3013e11f75914~mv2.avif');
+    transform: rotateY(240deg) translateZ(200px);
+}
+.carousel__face:nth-child(8) {
+    background-image: url('image/817b38_b8a79a71bbe4429089452266394036bd~mv2.avif');
+    transform: rotateY(280deg) translateZ(200px);
+}
+.carousel__face:nth-child(9) {
+    background-image: url('image/817b38_e85f403debe947528ad74043820e63d9~mv2.avif');
+    transform: rotateY(320deg) translateZ(200px);
+}
+
+/* Rotation Animation */
+@keyframes rotate360 {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}

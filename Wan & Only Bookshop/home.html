@@ -1,0 +1,736 @@
+<!DOCTYPE html SYSTEM "bookshop.dtd">
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WAN &amp; Only</title>
+    <!-- Font Awesome for icons -->
+    <link
+      crossorigin="anonymous"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      referrerpolicy="no-referrer"
+      rel="stylesheet"
+    />
+    <!--links the page with the different CSS files-->
+    <link href="styles.css" rel="stylesheet" />
+    <link href="styles1.css" rel="stylesheet" />
+    <link href="carousel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header class="site-header">
+      <nav class="navbar">
+        <!-- Logo on the left -->
+        <div class="logo">
+          <img
+            alt="website logo"
+            height="100"
+            src="image/logo.png"
+            width="200"
+          />
+        </div>
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+          <!-- Home with Dropdown -->
+          <li class="dropdown">
+            <a href="home.html"> Home </a>
+            <div class="dropdown-content">
+              <a href="home.html#featured-section"> Featured </a>
+              <a href="home.html#arrivals-section"> New Arrivals </a>
+              <a href="home.html#recommended-section"> Recommended </a>
+            </div>
+          </li>
+          <!-- Books with Dropdown -->
+          <li class="dropdown">
+            <a href="index.html"> Books </a>
+            <div class="dropdown-content">
+              <a href="index.html?category=Feminism"> Feminism </a>
+              <a href="index.html?category=Science"> Science </a>
+              <a href="index.html?category=Mauritian"> Mauritian </a>
+              <a href="index.html?category=Horror"> Horror </a>
+              <a href="index.html?category=Humour"> Humour </a>
+              <a href="index.html?category=History"> History </a>
+              <a href="index.html?category=Mental%20Health"> Mental Health </a>
+              <a href="index.html?category=Romance"> Romance </a>
+              <a href="index.html?category=Crime"> Crime </a>
+              <a href="index.html?category=Short%20Stories"> Short Stories </a>
+              <a href="index.html?category=Japan"> Japan </a>
+              <a href="index.html?category=Poetry"> Poetry </a>
+              <a href="index.html?category=Mystery"> Mystery </a>
+              <a href="index.html?category=Business"> Business </a>
+            </div>
+          </li>
+          <!-- Other Nav Items -->
+          <li>
+            <a href="#request" id="requestNav"> Request a Book </a>
+          </li>
+          <li>
+            <a href="blog.html"> Blog </a>
+          </li>
+          <li>
+            <a href="about.html"> About Us </a>
+          </li>
+        </ul>
+        <!-- Centered Search Bar -->
+        <div class="nav-search">
+          <input
+            autocomplete="off"
+            id="searchBar"
+            placeholder="Search..."
+            type="text"
+          />
+          <i
+            class="fa-solid fa-magnifying-glass search-button"
+            id="searchButton"
+          >
+          </i>
+          <i
+            class="fa-solid fa-xmark clear-search"
+            id="clearSearch"
+            style="display: none"
+          >
+          </i>
+          <div class="search-dropdown" id="searchSuggestions"></div>
+        </div>
+        <!-- Right Icons -->
+        <!-- Cart Icon + Hover Dropdown -->
+
+        <div class="nav-cart" onmouseclick="hideCartDropdown()">
+          <i class="fas fa-shopping-cart" onclick="toggleCartDropdown()"></i>
+          <span class="cart-count" id="cart-count">0</span>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h3>Your Cart</h3>
+            <p
+              id="empty-cart-message"
+              style="text-align: center; color: #777; display: none"
+            >
+              Your cart is empty
+            </p>
+            <div id="cart-items"></div>
+            <p class="total-price" id="cart-total">Total: Rs 0</p>
+            <button class="confirm-order-btn" onclick="openCheckoutModal()">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div class="checkout-modal" id="checkout-modal">
+          <div class="checkout-modal-content">
+            <span class="close" onclick="closeCheckoutModal()">×</span>
+            <h3>Confirm Your Order</h3>
+            <input
+              id="customer-name"
+              placeholder="Your Name"
+              type="text"
+              required
+            />
+            <input
+              id="customer-contact"
+              placeholder="Contact Number"
+              type="text"
+              required
+            />
+            <textarea
+              id="customer-address"
+              placeholder="Delivery Address"
+              required
+            ></textarea>
+            <button onclick="generateReceipt()">Generate Receipt</button>
+          </div>
+        </div>
+        <script src="cart.js"></script>
+        <!-- Receipt Container (optional popup) -->
+        <div class="receipt-popup" id="receipt-popup"></div>
+      </nav>
+    </header>
+    <!--Main content of the page-->
+    <!--Header and paragraph-->
+    <div class="main">
+      <div class="main_tag">
+        <h1>
+          WELCOME TO
+          <br />
+          <span> WAN &amp; ONLY BOOKSHOP </span>
+        </h1>
+        <p>
+          From ancient scrolls to fascinating narratives, WAN &amp; ONLY
+          BOOKSHOP is your go-to destination for your literary adventure. Dive
+          into our unique and immense collection and discover the stories that
+          you have been eager to read. Whatever your taste, we have all the
+          books of all genres waiting to light up your imagination and bring you
+          to the world of books. Feel free and Dive in!
+        </p>
+      </div>
+      <!--carousel located on the right-->
+      <div class="container">
+        <div class="carousel">
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+          <div class="carousel__face"></div>
+        </div>
+      </div>
+    </div>
+    <!--Services-->
+    <div class="services">
+      <div class="services_box">
+        <div class="services_card">
+          <!--takes the icon from the link mentionned above-->
+          <i class="fa-solid fa-truck-fast"> </i>
+          <h3>Fast Delivery</h3>
+          <p>Fast Delivery offered...</p>
+        </div>
+        <div class="services_card">
+          <i class="fa-solid fa-headset"> </i>
+          <h3>24/7 Services</h3>
+          <p>Full Customer Service offered...</p>
+        </div>
+        <div class="services_card">
+          <i class="fa-solid fa-lock"> </i>
+          <h3>Secure Payment</h3>
+          <p>Payments are secured...</p>
+        </div>
+      </div>
+    </div>
+    <!--styling for the opening hours table-->
+    <!--th is for the headers and td for cells-->
+    <style>
+      th,
+      td {
+        border: 1px solid black;
+        border-radius: 10px;
+        padding: 5px;
+      }
+
+      th {
+        background-color: #008080;
+        color: white;
+      }
+    </style>
+    <!--Header opening hours and paragraph-->
+    <div class="opening_hours">
+      <div class="opening_hours_tag">
+        <h1>Opening Hours</h1>
+        <br />
+        <p>
+          Our Doors are always open to Literary Adventures!
+          <br />
+          Rain or shine, weekday or weekend, public holiday,
+          <br />
+          we're here to welcome you into the world of books.
+          <br />
+          Come and visit us! We're here to assit you!
+        </p>
+      </div>
+    </div>
+    <!--Format for Table Opening Hours-->
+    <!--cellspacing for the space within the cells and cellpadding for the space between the cells-->
+    <table cellpadding="10" cellspacing="10" height="50%" width="50%">
+      <tr style="height: 50px">
+        <th>Days</th>
+        <th>Working hours</th>
+      </tr>
+      <tr style="height: 50px">
+        <td>Monday - Saturday</td>
+        <td align="center">8:30 AM - 5:00 PM</td>
+      </tr>
+      <tr style="height: 50px">
+        <td>Sunday</td>
+        <td align="center">8:30 AM - 12:30 PM</td>
+      </tr>
+      <tr style="height: 50px">
+        <td bgcolor="tomato">Public Holidays</td>
+        <td align="center">8:30 AM - 12:00 PM</td>
+      </tr>
+    </table>
+    <!--Books section-->
+    <div class="featured_books" id="featured-section">
+      <h1>Featured</h1>
+      <div class="featured_book_box">
+        <a
+          class="book-link"
+          data-title="A New Comprehensive History of Mauritius, Volume 1: From Ancient Times to the Birth of Parliament"
+          href="details.html"
+        >
+          <div class="featured_book_card">
+            <div class="featured_book_img rotate-image">
+              <img alt="book" height="175" src="image/history.jpg" width="50" />
+            </div>
+            <div class="featured_book_tag">
+              <h4>
+                A New Comprehensive History of Mauritius, Volume 1: From Ancient
+                Times to the Birth of Parliament
+              </h4>
+              <p class="writer">Sydney Selvon</p>
+              <div class="categories">Mauritian</div>
+              <p class="goodreads_rating">Goodreads rating: 5.00</p>
+              <p class="publication_year">2012</p>
+              <p class="book_price">
+                Rs 975.00
+                <sub>
+                  <del> Rs 1075.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="The Women" href="details.html">
+          <div class="featured_book_card">
+            <div class="featured_book_img">
+              <img alt="book" height="180" src="image/women.avif" width="50" />
+            </div>
+            <div class="featured_book_tag">
+              <h4>The Women</h4>
+              <p class="writer">Kristin Hannah</p>
+              <div class="categories">Feminism</div>
+              <p class="goodreads_rating">Goodreads rating: 4.63</p>
+              <p class="publication_year">2024</p>
+              <p class="book_price">
+                Rs 350.00
+                <sub>
+                  <del> Rs 750.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a
+          class="book-link"
+          data-title="Battle Cry of Freedom: The Civil War Era"
+          href="details.html"
+        >
+          <div class="featured_book_card">
+            <div class="featured_book_img">
+              <img alt="book" height="180" src="image/battle.jpg" width="50" />
+            </div>
+            <div class="featured_book_tag">
+              <h4>Battle Cry of Freedom: The Civil War Era</h4>
+              <p class="writer">James M. McPherson</p>
+              <div class="categories">History</div>
+              <p class="goodreads_rating">Goodreads rating: 4.39</p>
+              <p class="publication_year">1988</p>
+              <p class="book_price">
+                Rs 825.00
+                <sub>
+                  <del> Rs 1025.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a
+          class="book-link"
+          data-title="Brief Answers to the Big Questions"
+          href="details.html"
+        >
+          <div class="featured_book_card">
+            <div class="featured_book_img">
+              <img
+                alt="book"
+                height="180"
+                src="image/hawking2.avif"
+                width="50"
+              />
+            </div>
+            <div class="featured_book_tag">
+              <h4>Brief Answers to the Big Questions</h4>
+              <p class="writer">Stephen Hawking</p>
+              <div class="categories">Science</div>
+              <p class="goodreads_rating">Goodreads rating: 4.29</p>
+              <p class="publication_year">2018</p>
+              <p class="book_price">
+                Rs 450.00
+                <sub>
+                  <del> Rs 650.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="Old School" href="details.html">
+          <div class="featured_book_card">
+            <div class="featured_book_img">
+              <img alt="book" height="180" src="image/school.jpg" width="50" />
+            </div>
+            <div class="featured_book_tag">
+              <h4>Old School</h4>
+              <p class="writer">Gordon Korman</p>
+              <div class="categories">Humour</div>
+              <p class="goodreads_rating">Goodreads rating: 4.41</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 450.00
+                <sub>
+                  <del> Rs 650.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!--Arrivals section-->
+    <div class="arrivals" id="arrivals-section">
+      <h1>New Arrivals</h1>
+      <div class="arrivals_box">
+        <a
+          class="book-link"
+          data-title="Mavericks: Life stories and lessons of history's most extraordinary misfits"
+          href="details.html"
+        >
+          <div class="arrivals_card">
+            <div class="arrivals_image">
+              <img
+                alt="arrival"
+                height="180"
+                src="image/mavericks.jpg"
+                width="50"
+              />
+            </div>
+            <div class="arrivals_tag">
+              <h4>
+                Mavericks: Life stories and lessons of history's most
+                extraordinary misfits
+              </h4>
+              <p class="writer">Jenny Draper</p>
+              <div class="categories">Humour</div>
+              <p class="goodreads_rating">Goodreads rating: 4.27</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 525.00
+                <sub>
+                  <del> Rs 825.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="The Grapevine" href="details.html">
+          <div class="arrivals_card">
+            <div class="arrivals_image">
+              <img
+                alt="arrival"
+                height="180"
+                src="image/grape.jpg"
+                width="50"
+              />
+            </div>
+            <div class="arrivals_tag">
+              <h4>The Grapevine</h4>
+              <p class="writer">Kate Kemp</p>
+              <div class="categories">Mystery</div>
+              <p class="goodreads_rating">Goodreads rating: 3.83</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 490.00
+                <sub>
+                  <del> Rs 790.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a
+          class="book-link"
+          data-title="The Mother Next Door: Medicine, Deception, and Munchausen by Proxy"
+          href="details.html"
+        >
+          <div class="arrivals_card">
+            <div class="arrivals_image">
+              <img
+                alt="arrival"
+                height="180"
+                src="image/mother.jpg"
+                width="50"
+              />
+            </div>
+            <div class="arrivals_tag">
+              <h4>
+                The Mother Next Door: Medicine, Deception, and Munchausen by
+                Proxy
+              </h4>
+              <p class="writer">Andrea Dunlop</p>
+              <div class="categories">Crime</div>
+              <p class="goodreads_rating">Goodreads rating: 4.16</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 475.00
+                <sub>
+                  <del> Rs 775.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="The Wolf Tree" href="details.html">
+          <div class="arrivals_card">
+            <div class="arrivals_image">
+              <img
+                alt="arrival"
+                height="180"
+                src="image/wolf.avif"
+                width="50"
+              />
+            </div>
+            <div class="arrivals_tag">
+              <h4>The Wolf Tree</h4>
+              <p class="writer">Laura McCluskey</p>
+              <div class="categories">Mystery</div>
+              <p class="goodreads_rating">Goodreads rating: 3.86</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 525.00
+                <sub>
+                  <del> Rs 825.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="Water Moon" href="details.html">
+          <div class="arrivals_card">
+            <div class="arrivals_image">
+              <img
+                alt="arrival"
+                height="180"
+                src="image/water.jpg"
+                width="50"
+              />
+            </div>
+            <div class="arrivals_tag">
+              <h4>Water Moon</h4>
+              <p class="writer">Samantha Sotto Yambao</p>
+              <div class="categories">Japan</div>
+              <p class="goodreads_rating">Goodreads rating: 3.84</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">
+                Rs 350.00
+                <sub>
+                  <del> Rs 650.00 </del>
+                </sub>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!--Recommended section-->
+    <div class="recommended" id="recommended-section">
+      <h1>Recommended</h1>
+      <div class="recommended_box">
+        <a
+          class="book-link"
+          data-title="We'll Prescribe You a Cat"
+          href="details.html"
+        >
+          <div class="recommended_card">
+            <div class="recommended_image">
+              <img
+                alt="recommended"
+                height="180"
+                src="image/cat.jpg"
+                width="50"
+              />
+            </div>
+            <div class="recommended_book_tag">
+              <h4>We'll Prescribe You a Cat</h4>
+              <p class="writer">Syou Ishida</p>
+              <div class="categories">Japan</div>
+              <p class="goodreads_rating">Goodreads rating: 3.80</p>
+              <p class="publication_year">2025</p>
+              <p class="book_price">Rs 350.00</p>
+            </div>
+          </div>
+        </a>
+        <a
+          class="book-link"
+          data-title="When Women were Dragons"
+          href="details.html"
+        >
+          <div class="recommended_card">
+            <div class="recommended_image">
+              <img
+                alt="recommended"
+                height="180"
+                src="image/dragons.avif"
+                width="50"
+              />
+            </div>
+            <div class="recommended_book_tag">
+              <h4>When Women were Dragons</h4>
+              <p class="writer">Kelly Barnhill</p>
+              <div class="categories">Feminism</div>
+              <p class="goodreads_rating">Goodreads rating: 3.84</p>
+              <p class="publication_year">2022</p>
+              <p class="book_price">Rs 450.00</p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="Every Last Word" href="details.html">
+          <div class="recommended_card">
+            <div class="recommended_image">
+              <img
+                alt="recommended"
+                height="180"
+                src="image/last.jpg"
+                width="50"
+              />
+            </div>
+            <div class="recommended_book_tag">
+              <h4>Every Last Word</h4>
+              <p class="writer">Tamara Ireland Stone</p>
+              <div class="categories">Mental Health</div>
+              <p class="goodreads_rating">Goodreads rating: 4.21</p>
+              <p class="publication_year">2015</p>
+              <p class="book_price">Rs 650.00</p>
+            </div>
+          </div>
+        </a>
+        <a
+          class="book-link"
+          data-title="Lessons in Chemistry"
+          href="details.html"
+        >
+          <div class="recommended_card">
+            <div class="recommended_image">
+              <img
+                alt="recommended"
+                height="180"
+                src="image/lessons.avif"
+                width="50"
+              />
+            </div>
+            <div class="recommended_book_tag">
+              <h4>Lessons in Chemistry</h4>
+              <p class="writer">Bonnie Garmus</p>
+              <div class="categories">Feminism</div>
+              <p class="goodreads_rating">Goodreads rating: ---</p>
+              <p class="publication_year">2022</p>
+              <p class="book_price">Rs 450.00</p>
+            </div>
+          </div>
+        </a>
+        <a class="book-link" data-title="All About Love" href="details.html">
+          <div class="recommended_card">
+            <div class="recommended_image">
+              <img
+                alt="recommended"
+                height="180"
+                src="image/aboutlove.avif"
+                width="50"
+              />
+            </div>
+            <div class="recommended_book_tag">
+              <h4>All About Love</h4>
+              <p class="writer">Bell Hooks</p>
+              <div class="categories">Feminism</div>
+              <p class="goodreads_rating">Goodreads rating: 4.04</p>
+              <p class="publication_year">1999</p>
+              <p class="book_price">Rs 375.00</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!--Footer section-->
+    <footer>
+      <div class="footer_main">
+        <div class="tag">
+          <img alt="logo" height="100" src="image/logo.png" width="400" />
+          <p>
+            A place where every book finds its reader. We're passionate about
+            connecting you with stories that inspire, entertain and enrich.
+          </p>
+        </div>
+        <div class="tag">
+          <h1>Quick Link</h1>
+          <a href="home.html"> Home </a>
+          <a href="index.html"> Categories </a>
+          <a href="#"> Request a Book </a>
+          <a href="#"> Blog </a>
+          <a href="about.html"> About Us </a>
+        </div>
+        <div class="tag">
+          <h1>Contact Info</h1>
+          <a href="#">
+            <i class="fa-solid fa-phone"> </i>
+            +230 52749065
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-envelope"> </i>
+            wan&amp;onlybookshop@gmail.com
+          </a>
+        </div>
+        <div class="tag">
+          <h1>Follow Us</h1>
+          <div class="social_link">
+            <i class="fa-brands fa-instagram"> </i>
+            <i class="fa-brands fa-facebook-f"> </i>
+            <i class="fa-brands fa-tiktok"> </i>
+            <i class="fa-brands fa-twitter"> </i>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("books.xml")
+          .then((response) => response.text())
+          .then((data) => {
+            const parser = new DOMParser();
+            const xml = parser.parseFromString(data, "text/xml");
+            const booksXML = xml.getElementsByTagName("book");
+            const books = [];
+
+            for (let i = 0; i < booksXML.length; i++) {
+              books.push({
+                title: booksXML[i]
+                  .getElementsByTagName("title")[0]
+                  .textContent.trim(),
+                author:
+                  booksXML[i].getElementsByTagName("author")[0].textContent,
+                genre: booksXML[i].getElementsByTagName("genre")[0].textContent,
+                price: booksXML[i].getElementsByTagName("price")[0].textContent,
+                cover: booksXML[i].getElementsByTagName("cover")[0].textContent,
+                year: booksXML[i].getElementsByTagName("year")[0].textContent,
+                rating:
+                  booksXML[i].getElementsByTagName("rating")[0].textContent,
+                summary:
+                  booksXML[i].getElementsByTagName("summary")[0].textContent,
+              });
+            }
+
+            document.querySelectorAll(".book-link").forEach((link) => {
+              link.addEventListener("click", function () {
+                const clickedTitle = this.getAttribute("data-title").trim();
+                const matchedBook = books.find(
+                  (book) => book.title === clickedTitle
+                );
+                if (matchedBook) {
+                  localStorage.setItem(
+                    "selectedBook",
+                    JSON.stringify(matchedBook)
+                  );
+                }
+              });
+            });
+          });
+      });
+    </script>
+    <div id="modal-container"></div>
+    <script src="request-modal.js"></script>
+    <script src="search.js"></script>
+    <script src="cart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html SYSTEM "bookshop.dtd">
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Book Details - Wan &amp; Only</title>
+
+    <!-- Font Awesome for icons -->
+    <link
+      crossorigin="anonymous"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      referrerpolicy="no-referrer"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+    <link href="styles1.css" rel="stylesheet" />
+    <link href="carousel.css" rel="stylesheet" />
+    <script src="search.js"></script>
+  </head>
+  <body>
+
+    <!-- Header Navigation (same as index.html) -->
+    <header class="site-header">
+      <nav class="navbar">
+
+        <!-- Logo on the left -->
+        <div class="logo">
+          <img
+            alt="website logo"
+            height="100"
+            src="image/logo.png"
+            width="200"
+          />
+        </div>
+
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+
+          <!-- Home with Dropdown -->
+          <li class="dropdown">
+            <a href="home.html"> Home </a>
+            <div class="dropdown-content">
+              <a href="home.html#featured-section"> Featured </a>
+              <a href="home.html#arrivals-section"> New Arrivals </a>
+              <a href="home.html#recommended-section"> Recommended </a>
+            </div>
+          </li>
+          <!-- Books with Dropdown -->
+          <li class="dropdown">
+            <a href="index.html"> Books </a>
+            <div class="dropdown-content">
+              <a href="index.html?category=Feminism"> Feminism </a>
+              <a href="index.html?category=Science"> Science </a>
+              <a href="index.html?category=Mauritian"> Mauritian </a>
+              <a href="index.html?category=Horror"> Horror </a>
+              <a href="index.html?category=Humour"> Humour </a>
+              <a href="index.html?category=History"> History </a>
+              <a href="index.html?category=Mental%20Health"> Mental Health </a>
+              <a href="index.html?category=Romance"> Romance </a>
+              <a href="index.html?category=Crime"> Crime </a>
+              <a href="index.html?category=Short%20Stories"> Short Stories </a>
+              <a href="index.html?category=Japan"> Japan </a>
+              <a href="index.html?category=Poetry"> Poetry </a>
+              <a href="index.html?category=Mystery"> Mystery </a>
+              <a href="index.html?category=Business"> Business </a>
+            </div>
+          </li>
+
+          <!-- Other Nav Items -->
+          <li>
+            <a href="#request" id="requestNav"> Request a Book </a>
+          </li>
+          <li>
+            <a href="blog.html"> Blog </a>
+          </li>
+          <li>
+            <a href="about.html"> About Us </a>
+          </li>
+        </ul>
+
+        <!-- Centered Search Bar -->
+        <div class="nav-search">
+          <input id="searchBar" placeholder="Search..." type="text" />
+          <i
+            class="fa-solid fa-magnifying-glass search-button"
+            id="searchButton"
+          >
+          </i>
+          <i
+            class="fa-solid fa-xmark clear-search"
+            id="clearSearch"
+            style="display: none"
+          >
+          </i>
+          <div class="search-dropdown" id="searchSuggestions"></div>
+        </div>
+
+        <!-- Right Icons -->
+
+        <div class="nav-cart" onmouseclick="hideCartDropdown()">
+          <i class="fas fa-shopping-cart" onclick="toggleCartDropdown()"></i>
+          <span class="cart-count" id="cart-count">0</span>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h3>Your Cart</h3>
+            <p
+              id="empty-cart-message"
+              style="text-align: center; color: #777; display: none"
+            >
+              Your cart is empty
+            </p>
+            <div id="cart-items"></div>
+            <p class="total-price" id="cart-total">Total: Rs 0</p>
+            <button class="confirm-order-btn" onclick="openCheckoutModal()">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="details-container">
+
+      <!-- Book Image -->
+      <div class="book-cover-container">
+        <img alt="Book Cover" id="book-cover" src="image.jpg" />
+      </div>
+
+      <!-- Book Info -->
+      <div class="book-details-right">
+        <h1 id="book-title"></h1>
+        <p class="author">
+          By
+          <span id="book-author"> </span>
+        </p>
+        <p class="meta">
+          <strong> Year : </strong>
+          <span id="book-year"> </span>
+        </p>
+        <p class="meta">
+          <strong> Goodreads rating : </strong>
+          <span id="book-rating"> </span>
+        </p>
+        <div id="book-summary">
+          <p></p>
+        </div>
+        <div class="bottom-row">
+          <span class="price" id="book-price"> </span>
+          <button
+            class="add-to-cart"
+            onclick="addToCart(
+  document.getElementById('book-title').textContent,
+  document.getElementById('book-author').textContent,
+  parseFloat(document.getElementById('book-price').textContent.replace('Rs ', '')),
+  document.getElementById('book-cover').src
+)"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Modal for Request a Book (same as index.html) -->
+    <div class="modal" id="requestModal">
+      <div class="modal-content">
+        <span class="close"> × </span>
+        <h2>Request a Book</h2>
+        <form id="requestForm">
+          <fieldset>
+            <legend>Book Details</legend>
+            <label for="bookName"> Name of Book: </label>
+            <input id="bookName" name="bookName" required="" type="text" />
+            <label for="bookAuthor"> Author: </label>
+            <input id="bookAuthor" name="bookAuthor" required="" type="text" />
+            <label for="bookLanguage"> Language: </label>
+            <input
+              id="bookLanguage"
+              name="bookLanguage"
+              required=""
+              type="text"
+            />
+          </fieldset>
+          <fieldset>
+            <legend>Contact Details</legend>
+            <label for="contactName"> Name: </label>
+            <input
+              id="contactName"
+              name="contactName"
+              required=""
+              type="text"
+            />
+            <label for="telephone"> Telephone Number: </label>
+            <input id="telephone" name="telephone" required="" type="text" />
+          </fieldset>
+          <button class="request-btn" type="submit">Request</button>
+        </form>
+      </div>
+    </div>
+    <script>
+
+      // ----- Details Page Script -----
+      // Retrieve the selected book data from localStorage and populate the details page.
+      const book = JSON.parse(localStorage.getItem("selectedBook"));
+      if (book) {
+        document.getElementById("book-title").textContent = book.title;
+        document.getElementById("book-author").textContent = book.author;
+        document.getElementById("book-year").textContent = book.year;
+        document.getElementById("book-rating").textContent = book.rating;
+        document.getElementById("book-price").textContent = "Rs " + book.price;
+        document.getElementById("book-cover").src = book.cover;
+
+        if (book.summary) {
+          const formattedSummary = book.summary
+            .replace(/\n\s*\n/g, "</p><p>")
+            .replace(/\n/g, "<br>");
+          document.getElementById(
+            "book-summary"
+          ).innerHTML = `<p>${formattedSummary}</p>`;
+        }
+      }
+
+     
+      // Modal functionality for "Request a Book"
+      const requestModal = document.getElementById("requestModal");
+      const requestLink = document.getElementById("requestNav");
+      if (requestLink) {
+        requestLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          requestModal.style.display = "block";
+        });
+      }
+      const closeModal = document.querySelector(".modal .close");
+      if (closeModal) {
+        closeModal.addEventListener("click", function () {
+          requestModal.style.display = "none";
+        });
+      }
+      window.addEventListener("click", function (e) {
+        if (e.target === requestModal) {
+          requestModal.style.display = "none";
+        }
+      });
+
+      // Handle the Request a Book form submission: create and download a text file with the request data.
+      const requestForm = document.getElementById("requestForm");
+      requestForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        
+        // Collect form data
+        const bookName = document.getElementById("bookName").value;
+        const bookAuthor = document.getElementById("bookAuthor").value;
+        const bookLanguage = document.getElementById("bookLanguage").value;
+        const contactName = document.getElementById("contactName").value;
+        const telephone = document.getElementById("telephone").value;
+
+        // Create the file content as text
+        const fileContent = `Book Request:
+    -------------------------
+    Book Name: ${bookName}
+    Author: ${bookAuthor}
+    Language: ${bookLanguage}
+
+    Contact Details:
+    Name: ${contactName}
+    Telephone Number: ${telephone}
+
+    Requested on: ${new Date().toLocaleString()}
+    `;
+        // Create a Blob from the content
+        const blob = new Blob([fileContent], { type: "text/plain" });
+        // Create a temporary link element for download
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        // Set a filename with current timestamp
+        link.download = `book_request_${Date.now()}.txt`;
+        // Trigger the download
+        document.body.appendChild(link);
+        link.click();
+        // Clean up
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+
+        alert("Your request has been submitted. A file has been downloaded.");
+        requestModal.style.display = "none";
+        requestForm.reset();
+      });
+    </script>
+    <footer>
+      <div class="footer_main">
+        <div class="tag">
+          <img alt="logo" height="100" src="image/logo.png" width="400" />
+          <p>
+            A place where every book finds its reader. We're passionate about
+            connecting you with stories that inspire, entertain and enrich.
+          </p>
+        </div>
+        <div class="tag">
+          <h1>Quick Link</h1>
+          <a href="home.html"> Home </a>
+          <a href="index.html"> Categories </a>
+          <a href="#"> Request a Book </a>
+          <a href="#"> Blog </a>
+          <a href="about.html"> About Us </a>
+        </div>
+        <div class="tag">
+          <h1>Contact Info</h1>
+          <a href="#">
+            <i class="fa-solid fa-phone"> </i>
+            +230 52749065
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-envelope"> </i>
+            wan&amp;onlybookshop@gmail.com
+          </a>
+        </div>
+        <div class="tag">
+          <h1>Follow Us</h1>
+          <div class="social_link">
+            <i class="fa-brands fa-instagram"> </i>
+            <i class="fa-brands fa-facebook-f"> </i>
+            <i class="fa-brands fa-tiktok"> </i>
+            <i class="fa-brands fa-twitter"> </i>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div id="modal-container"></div>
+    <script src="request-modal.js"></script>
+
+    <div class="checkout-modal" id="checkout-modal">
+      <div class="checkout-modal-content">
+        <span class="close" onclick="closeCheckoutModal()">×</span>
+        <h3>Confirm Your Order</h3>
+        <input
+          id="customer-name"
+          placeholder="Your Name"
+          type="text"
+          required
+        />
+        <input
+          id="customer-contact"
+          placeholder="Contact Number"
+          type="text"
+          required
+        />
+        <textarea
+          id="customer-address"
+          placeholder="Delivery Address"
+          required
+        ></textarea>
+        <button onclick="generateReceipt()">Generate Receipt</button>
+      </div>
+    </div>
+    <div class="receipt-popup" id="receipt-popup"></div>
+    <script src="cart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </body>
+</html>
